@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Process from '../components/Process.astro';
+import ContactCta from '../components/ContactCta.astro';
+import { site } from '../data/site';
+import { breadcrumbSchema } from '../data/schema';
+
+const schema = [breadcrumbSchema([{ name: 'Úvod', path: '/' }, { name: 'O nás', path: '/o-nas/' }])];
+const hasCertifications = site.certifications.length > 0;
+const certificationNames = site.certifications.map((c) => c.name).join(', ');
+const certificationText = hasCertifications ? `, certifikace ${certificationNames}` : '';
+---
+
+<Layout
+  title="O nás – střechy Kroměříž"
+  description={`${site.owner} – tesař, pokrývač a klempíř z Kroměříže. V oboru od roku ${site.since}${certificationText}.`}
+  schema={schema}
+>
+  <section class="hero hero-small">
+    <div class="container">
+      <h1>O nás</h1>
+      <p class="lead">
+        Za firmou {site.brand} stojí {site.owner} z Kroměříže. Střechám se věnujeme od roku {site.since}
+        – tesařským, pokrývačským i klempířským pracím. Střechu tak řešíme jako celek, od krovu po okap.
+      </p>
+    </div>
+  </section>
+
+  {hasCertifications && (
+    <section class="section" aria-labelledby="cert-title">
+      <div class="container">
+        <h2 id="cert-title">Certifikace a školení</h2>
+        <ul class="cards">
+          {site.certifications.map((cert) => (
+            <li class="card">
+              <h3>{cert.name}</h3>
+              <p>{cert.description}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <Process />
+  <ContactCta />
+</Layout>

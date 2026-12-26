@@ -1,0 +1,73 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Layout from '../layouts/Layout.astro';
+import Process from '../components/Process.astro';
+import Faq from '../components/Faq.astro';
+import ContactCta from '../components/ContactCta.astro';
+import { services, type Service } from '../data/services';
+import { site, phoneHref } from '../data/site';
+import { breadcrumbSchema, faqSchema, serviceSchema } from '../data/schema';
+
+export const getStaticPaths = (() =>
+  services.map((service) => ({ params: { service: service.slug }, props: { service } }))) satisfies GetStaticPaths;
+
+interface Props {
+  service: Service;
+}
+
+const { service } = Astro.props;
+const otherServices = services.filter((s) => s.slug !== service.slug);
+const breadcrumbs = [
+  { name: 'Úvod', path: '/' },
+  { name: service.name, path: `/${service.slug}/` },
+];
+const schema = [serviceSchema(service), faqSchema(service.faq), breadcrumbSchema(breadcrumbs)];
+---
+
+<Layout title={service.title} description={service.description} schema={schema}>
+  <section class="hero hero-small">
+    <div class="container">
+      <nav class="breadcrumbs" aria-label="Drobečková navigace">
+        <a href="/">Úvod</a> / <span>{service.name}</span>
+      </nav>
+      <h1>{service.h1}</h1>
+      <p class="lead">{service.lead}</p>
+      <p class="cta-buttons">
+        <a class="btn btn-primary btn-lg" href={phoneHref}>Zavolat {site.phone}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-cols">
+      <div>
+        <h2>Co děláme</h2>
+        <ul class="checklist">
+          {service.includes.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      {service.materials && (
+        <div>
+          <h2>Materiály</h2>
+          <ul class="checklist">
+            {service.materials.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <Process />
+  <Faq items={service.faq} />
+
+  <section class="section section-alt" aria-labelledby="dalsi-title">
+    <div class="container">
+      <h2 id="dalsi-title">Další služby</h2>
+      <ul class="tags">
+        {otherServices.map((s) => <li><a href={`/${s.slug}/`}>{s.name}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <ContactCta />
+</Layout>

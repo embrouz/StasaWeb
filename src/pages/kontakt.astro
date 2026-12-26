@@ -1,0 +1,53 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, phoneHref } from '../data/site';
+import { breadcrumbSchema, businessSchema } from '../data/schema';
+
+const schema = [businessSchema(), breadcrumbSchema([{ name: 'Úvod', path: '/' }, { name: 'Kontakt', path: '/kontakt/' }])];
+const mapQuery = encodeURIComponent(`${site.address.street}, ${site.address.city}`);
+---
+
+<Layout
+  title="Kontakt – pokrývač a klempíř Kroměříž"
+  description={`Kontakt: ${site.owner}, ${site.address.street}, ${site.address.city}. Telefon ${site.phone}. Pokrývačské, klempířské a tesařské práce.`}
+  schema={schema}
+>
+  <section class="hero hero-small">
+    <div class="container">
+      <h1>Kontakt</h1>
+      <p class="lead">Nejrychleji nás zastihnete po telefonu. Fotky střechy pošlete e-mailem – podle nich často poradíme už předem.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container two-cols">
+      <div>
+        <h2>{site.brand}</h2>
+        <p class="contact-big">
+          <a href={phoneHref}>{site.phone}</a><br />
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+        <p>
+          {site.owner}<br />
+          {site.address.street}<br />
+          {site.address.postalCode} {site.address.city}<br />
+          IČO: {site.ico}
+        </p>
+        <p><a href={`https://mapy.cz/?q=${mapQuery}`} rel="noopener">Zobrazit na Mapy.cz</a></p>
+      </div>
+      <div>
+        <h2>Co uvést v poptávce</h2>
+        <ul class="checklist">
+          <li>Obec a adresu stavby</li>
+          <li>O jakou práci jde (nová střecha, oprava, okapy…)</li>
+          <li>Přibližnou velikost a typ střechy</li>
+          <li>Fotky střechy zvenku, případně i z půdy</li>
+          <li>Kdy byste práci potřebovali</li>
+        </ul>
+        <p>
+          <a class="btn btn-primary" href={`mailto:${site.email}?subject=Poptávka%20–%20střecha`}>Napsat poptávku</a>
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Process from '../components/Process.astro';
+import Faq from '../components/Faq.astro';
+import ContactCta from '../components/ContactCta.astro';
+import { site, phoneHref, yearsInBusiness } from '../data/site';
+import { services } from '../data/services';
+import { businessSchema, faqSchema } from '../data/schema';
+
+const faq = [
+  {
+    q: 'V jakých obcích pracujete?',
+    a: `Hlavně v Kroměříži a okolí – ${site.areaServed.slice(1, 8).join(', ')} a další obce Kroměřížska. Po domluvě i ve Zlíně a Přerově.`,
+  },
+  {
+    q: 'Kolik stojí nová střecha nebo oprava?',
+    a: 'Cena závisí na velikosti a členitosti střechy, stavu krovu, zvolené krytině a klempířských prvcích. Proto ji neuvádíme paušálně – po prohlídce dostanete rozpočet s rozpisem prací a materiálu.',
+  },
+  ...services[0].faq.slice(1, 2),
+  ...services[3].faq.slice(0, 1),
+];
+
+const schema = [businessSchema(), faqSchema(faq)];
+---
+
+<Layout
+  title={`Plechové střechy a klempířství Kroměříž | ${site.brand}`}
+  description="Pokrývač a klempíř pro Kroměříž a okolí. Specializace na plechové a falcované střechy, oplechování a okapy. Také opravy střech a tesařské práce."
+  schema={schema}
+>
+  <section class="hero hero-home">
+    <div class="container hero-home-inner">
+      <div>
+        <p class="eyebrow">Kroměříž a okolí · v oboru od roku {site.since}</p>
+        <h1>Plechové střechy a klempířské práce</h1>
+        <p class="lead">
+          Specializujeme se na falcované střechy, oplechování a okapy. Děláme i další
+          pokrývačské práce, opravy střech a tesařinu včetně krovů.
+        </p>
+        <p class="cta-buttons">
+          <a class="btn btn-primary btn-lg" href={phoneHref}>Zavolat {site.phone}</a>
+          <a class="action-link" href="/kontakt/">Poslat poptávku</a>
+        </p>
+        <ul class="trust">
+          <li><strong>{yearsInBusiness}+ let</strong> praxe</li>
+          <li><strong>Pokrývač i klempíř</strong> v jedné osobě</li>
+          {site.certifications.length > 0 && (
+            <li>
+              <strong>Certifikace</strong>
+              {site.certifications.map((c) => c.name).join(', ')}
+            </li>
+          )}
+        </ul>
+      </div>
+      <img class="hero-roof" src="/falcovana-strecha.svg" alt="" width="600" height="360" />
+    </div>
+  </section>
+
+  <section class="section" id="sluzby" aria-labelledby="sluzby-title">
+    <div class="container">
+      <h2 id="sluzby-title">Co pro vás uděláme</h2>
+      <ul class="service-index" role="list">
+        {services.map((s, index) => (
+          <li class:list={[{ 'service-priority': index < 2 }]}>
+            <h3>
+              <a href={`/${s.slug}/`}>{s.name} <span aria-hidden="true">→</span></a>
+            </h3>
+            <p>{s.lead}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Process />
+
+  <section class="section" aria-labelledby="oblast-title">
+    <div class="container narrow">
+      <h2 id="oblast-title">Kde pracujeme</h2>
+      <p>
+        Sídlíme v Kroměříži a zakázky děláme hlavně na Kroměřížsku. Pracujeme v těchto obcích a jejich
+        okolí:
+      </p>
+      <ul class="tags">
+        {site.areaServed.map((town) => <li>{town}</li>)}
+      </ul>
+      <p>Vaše obec v seznamu není? Zavolejte, domluvíme se.</p>
+    </div>
+  </section>
+
+  <Faq items={faq} />
+  <ContactCta />
+</Layout>

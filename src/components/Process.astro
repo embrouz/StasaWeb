@@ -1,0 +1,23 @@
+---
+const steps = [
+  { title: 'Ozvete se', text: 'Zavolejte nebo napište. Pokud můžete, pošlete fotky střechy.' },
+  { title: 'Prohlídka', text: 'Přijedeme, střechu prohlédneme a zaměříme.' },
+  { title: 'Nabídka', text: 'Dostanete rozpočet s rozpisem prací a materiálu.' },
+  { title: 'Realizace', text: 'Domluvíme termín a práci provedeme včetně úklidu.' },
+  { title: 'Předání', text: 'Hotovou práci spolu projdeme a předáme.' },
+];
+---
+
+<section class="section section-alt" aria-labelledby="postup-title">
+  <div class="container">
+    <h2 id="postup-title">Jak spolupráce probíhá</h2>
+    <ol class="steps">
+      {steps.map((step) => (
+        <li>
+          <h3>{step.title}</h3>
+          <p>{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

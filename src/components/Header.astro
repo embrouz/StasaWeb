@@ -1,0 +1,36 @@
+---
+import { site, phoneHref } from '../data/site';
+
+const path = Astro.url.pathname;
+const [brandPrefix, ...brandName] = site.brand.split(' ');
+const nav = [
+  { href: '/#sluzby', label: 'Služby' },
+  { href: '/realizace/', label: 'Realizace' },
+  { href: '/o-nas/', label: 'O nás' },
+  { href: '/kontakt/', label: 'Kontakt' },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="/">
+      <img src="/favicon.svg" alt="" width="40" height="40" />
+      <span class="logo-type">
+        <span class="logo-prefix">{brandPrefix}</span>
+        <span>{brandName.join(' ')}</span>
+      </span>
+    </a>
+    <nav aria-label="Hlavní navigace">
+      <ul class="nav">
+        {nav.map((item) => (
+          <li>
+            <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a class="btn btn-outline header-phone" href={phoneHref}>
+      {site.phone}
+    </a>
+  </div>
+</header>

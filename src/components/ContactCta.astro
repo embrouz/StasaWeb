@@ -1,0 +1,14 @@
+---
+import { site, phoneHref } from '../data/site';
+---
+
+<section class="section cta" aria-labelledby="cta-title">
+  <div class="container narrow center">
+    <h2 id="cta-title">Potřebujete poradit se střechou?</h2>
+    <p>Zavolejte nebo pošlete pár fotek střechy e-mailem. Ozveme se a domluvíme prohlídku.</p>
+    <p class="cta-buttons">
+      <a class="btn btn-primary btn-lg" href={phoneHref}>Zavolat {site.phone}</a>
+      <a class="action-link" href={`mailto:${site.email}?subject=Poptávka%20–%20střecha`}>Napsat e-mail</a>
+    </p>
+  </div>
+</section>

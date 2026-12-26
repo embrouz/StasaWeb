@@ -1,0 +1,44 @@
+---
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import ContactCta from '../components/ContactCta.astro';
+import { references } from '../data/references';
+import { services } from '../data/services';
+import { breadcrumbSchema } from '../data/schema';
+
+const serviceName = (slug: string) => services.find((s) => s.slug === slug)?.name;
+const schema = [breadcrumbSchema([{ name: 'Úvod', path: '/' }, { name: 'Realizace', path: '/realizace/' }])];
+---
+
+<Layout
+  title="Realizace střech – Kroměříž a okolí"
+  description="Ukázky našich prací: nové střechy, výměny krytiny, krovy, klempířské práce a pergoly v Kroměříži a okolí."
+  schema={schema}
+>
+  <section class="hero hero-small">
+    <div class="container">
+      <h1>Naše realizace</h1>
+      <p class="lead">Ukázky střech, krovů a klempířských prací z Kroměříže a okolí.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      {references.length === 0 && <p>Fotky realizací připravujeme.</p>}
+      <ul class="references">
+        {references.map((ref) => (
+          <li class="card">
+            {ref.images.map((img) => (
+              <Image src={img.src} alt={img.alt} widths={[400, 800]} sizes="(min-width: 800px) 400px, 100vw" />
+            ))}
+            <h2>{ref.title}</h2>
+            <p class="small">{ref.place} · {ref.year} · {serviceName(ref.service)}</p>
+            <p>{ref.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <ContactCta />
+</Layout>

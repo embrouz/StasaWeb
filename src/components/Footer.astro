@@ -1,0 +1,38 @@
+---
+import { site, phoneHref } from '../data/site';
+import { services } from '../data/services';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div>
+      <p class="footer-title">{site.brand}</p>
+      <p>
+        {site.owner}<br />
+        {site.address.street}, {site.address.postalCode} {site.address.city}<br />
+        IČO: {site.ico}
+      </p>
+      <p>
+        <a href={phoneHref}>{site.phone}</a><br />
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </div>
+    <nav aria-label="Služby">
+      <p class="footer-title">Služby</p>
+      <ul>
+        {services.map((s) => <li><a href={`/${s.slug}/`}>{s.name}</a></li>)}
+      </ul>
+    </nav>
+    <div>
+      <p class="footer-title">Kde pracujeme</p>
+      <p class="small">{site.areaServed.join(', ')} a další obce Kroměřížska.</p>
+    </div>
+  </div>
+  <p class="container small copyright">
+    © {year} {site.owner}. Fyzická osoba podnikající dle živnostenského zákona.
+  </p>
+</footer>
+
+<a class="call-bar" href={phoneHref}>Zavolat {site.phone}</a>
