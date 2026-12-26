@@ -25,3 +25,13 @@ npm run check    # typová kontrola
 
 Složku `dist/` stačí nahrát na libovolný statický hosting (Cloudflare Pages, Netlify, GitHub Pages).
 Build command `npm run build`, output `dist`.
+
+Pro dočasný veřejný náhled na VPS lze sestavit `Dockerfile` a spustit obraz přes
+Coolify. Vícefázové sestavení provede `npm ci`, kontrolu a build; Nginx pak
+obsluhuje statický výstup na portu 8080 a `/healthz` vrací `ok`. Samotný port
+není potřeba publikovat na hostiteli, provoz předává proxy Coolify.
+
+Nginx nyní přidává `X-Robots-Tag: noindex, nofollow`: jde o veřejný náhled,
+nikoli omezení přístupu. Před finálním zveřejněním ověřit obsah a doménu,
+sladit canonical, sitemap a strukturovaná data a následně odstranit `noindex`.
+Do té doby odkazy v metadatech používají pracovní doménu ze `src/data/site.ts`.
